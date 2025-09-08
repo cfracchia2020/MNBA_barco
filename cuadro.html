@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.1.0/dist/aframe-extras.min.js"></script>
+    <script src="./combo-ocean.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/RGBELoader.js"></script>
+    <script>
+      // Register the 'hdri' component
+      AFRAME.registerComponent('hdri', {
+        schema: {
+          url: {type: 'string'}, // Define the data schema
+        },
+        init: function () {
+          const { url } = this.data; // Get the URL from the component data
+          const sceneEl = this.el; // Reference to the A-Frame scene element
+          const scene = sceneEl.object3D; // THREE.js scene object
+          const renderer = sceneEl.renderer; // A-Frame renderer
+          // Set up the HDRI loader
+          const rgbeLoader = new THREE.RGBELoader();
+          rgbeLoader.setDataType(THREE.UnsignedByteType);
+          rgbeLoader.load(url, (texture) => {
+            // PMREM Generator for converting the texture to a suitable format
+            const pmremGenerator = new THREE.PMREMGenerator(renderer);
+            pmremGenerator.compileEquirectangularShader();
+            const envMap = pmremGenerator.fromEquirectangular(texture).texture;
+            scene.environment = envMap; // Set the scene environment
+            texture.dispose();
+            pmremGenerator.dispose();
+          });
+        }
+      });
+    </script>
+  </head>
+  <body>
+    <a-scene
+        renderer="colorManagement: true; physicallyCorrectLights: true;"
+        hdri="url: https://cdn.glitch.global/4ae2ce04-2cd7-4411-b3fd-7503c389b5ce/RESIZE-EXPORT-128-64-wasteland_clouds_puresky_1k.hdr?v=1699382834457">
+     <a-assets>
+      
+        <img id="hotspot" src="https://cdn.glitch.com/2087dfa6-bd02-4451-a189-36095a66f386%2Fup-arrow.png?1545397127546"/>
+    <audio id="river" src="https://cdn.glitch.global/2407e3f6-33df-48ab-998c-c9e9f2d8d04b/water-splashing-brook-stream-little-creek-nature-sounds-8003.mp3?v=1700225303057" preload="auto"></audio>   
+
+      
+      </a-assets>
+      
+      
+      
+      <a-ocean-plane height="100" width="100" position="0 -1 0"></a-ocean-plane>
+
+        
+       <a-entity sound="src: #river   ; autoplay: true"></a-entity>
+               
+            
+      <a-entity
+        gltf-model="https://cdn.glitch.global/2407e3f6-33df-48ab-998c-c9e9f2d8d04b/bote.glb?v=1699399766189"
+        scale="7 7 7"
+        position="0 0 -5"
+          animation="property: position; to: 0.1 0 -5; dur: 3000; easing:easeInOutBack ; loop: true">
+      </a-entity>
+<a-entity
+        gltf-model="https://cdn.glitch.global/2407e3f6-33df-48ab-998c-c9e9f2d8d04b/lapiz.glb?v=1699442320037"
+        scale="7 7 7"
+        position="0 0 5"
+        rotation="45 0 0"
+      ></a-entity>
+      <a-entity
+        gltf-model="https://cdn.glitch.global/2407e3f6-33df-48ab-998c-c9e9f2d8d04b/pez.glb?v=1699473859812"
+        scale="1 1 1"
+        position="5 -2 0"
+        rotation="45 0 0"
+     animation="property: rotation; to: 0 360 0; loop: true;easing: easeInOutSine; dir: alternate; dur: 20000" >    
+      </a-entity>
+      <a-entity
+        gltf-model="https://cdn.glitch.global/2407e3f6-33df-48ab-998c-c9e9f2d8d04b/pez.glb?v=1699473859812"
+        scale="2 2 2"
+        position="5 -1.3 0"
+        rotation="0 0 45"
+     animation="property: rotation; to: 0 360 0; loop: true;easing: easeOutSine; dir: alternate; dur: 20000" >    
+      </a-entity>
+      
+      <a-entity>
+        
+      <a-link
+          href="index.html"
+          title="volver"
+          image="#hotspot"
+                  scale=".3 .3 .3" 
+          position="2 0 2"
+        > </a-link>
+     </a-entity>
+
+      <a-entity id="cam" camera position="0 1.6 0" look-controls>
+        <a-entity cursor="fuse:true;fuseTimeout:2000"
+                  geometry="primitive:ring;radiusInner:0.01;radiusOuter:0.02"
+                  position="0 0 -1.8"
+                  material="shader:flat;color:#ff0000"
+                  animation__mouseenter="property:scale;to:3 3 3;startEvents:mouseenter;endEvents:mouseleave;dir:reverse;dur:2000;loop:1">
+        </a-entity>
+        </a-entity>
+      
+      
+      <a-sky rotation="0 180 0" src="https://cdn.glitch.global/2407e3f6-33df-48ab-998c-c9e9f2d8d04b/barco%20Marinero%20-%20Liliana%20PorterLog.jpg?v=1699534092683"></a-sky>
+           
+      <a-entity light="color: #87601d; intensity: 0.6; castShadow: true" position="65.46418 5.64874 46.8977"></a-entity>
+    </a-scene>
+  </body>
+</html>
